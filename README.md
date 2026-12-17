@@ -1,23 +1,36 @@
-# Job Market Intelligence & Skill Demand Predictor
+📊 Job Market Intelligence & Skill Demand Predictor
 
-## Project Overview
-Job Market Intelligence & Skill Demand Predictor is a Data Science and Machine Learning project that analyzes job market data to identify in-demand skills, salary patterns, job categories, experience levels, and work modes.
+An interactive Data Science and Machine Learning project that analyzes job market data to discover in-demand skills, salary patterns, job trends, and job categories.
 
-It also includes a Machine Learning model that predicts job categories based on job titles.
+🚀 Live Demo
 
-## Live Demo
+"Open Live Dashboard" (https://job-market-intelligence-vhepjkjhy7bwczt8ng29gv.streamlit.app/)
 
-Try the live application:
-https://job-market-intelligence-vhepjkjhy7bwczt8ng29gv.streamlit.app/
-## Objectives
-- Analyze job market trends.
-- Identify the most demanded technical skills.
-- Study salary patterns across experience levels.
-- Analyze job opportunities by location and work mode.
-- Predict job categories using Machine Learning.
-- Display insights through an interactive dashboard.
+📌 Project Overview
 
-## Technologies Used
+This project analyzes 100,000 job records to explore the technology job market. It provides insights into:
+
+- Most demanded technical skills
+- Salary patterns across experience levels
+- Job distribution by category and location
+- Remote, hybrid, and on-site work trends
+- Monthly job posting trends
+
+It also uses Machine Learning to predict job categories based on job titles.
+
+🎯 Key Features
+
+- Job Market Data Analysis
+- Salary Analysis
+- Skill Demand Analysis
+- Job Trend Analysis
+- Experience Level Analysis
+- Work Mode Analysis
+- Job Category Prediction
+- Interactive Dashboard with Filters
+
+🛠️ Technologies Used
+
 - Python
 - Pandas
 - NumPy
@@ -27,60 +40,62 @@ https://job-market-intelligence-vhepjkjhy7bwczt8ng29gv.streamlit.app/
 - Streamlit
 - Joblib
 
-## Dataset
-- 100,000 job records
-- 33 columns
-- Dataset source: Hugging Face
-- Currency: INR
+🤖 Machine Learning
 
-Dataset: https://huggingface.co/datasets/Uzaib52/indian-tech-career-intelligence-2026
-
-## Project Modules
-1. Data Analysis
-2. Salary Analysis
-3. Skill Demand Analysis
-4. Job Trend Analysis
-5. Experience Level Analysis
-6. Work Mode Analysis
-7. Job Category Prediction
-8. Interactive Streamlit Dashboard
-
-## Machine Learning
 - Algorithm: Logistic Regression
 - Feature Extraction: TF-IDF
-- Target: Job Category
 - Input: Job Title
+- Output: Predicted Job Category
 
-## How to Run
+📂 Project Structure
+
+job_market_intelligence/
+│
+├── analysis/
+│   ├── data_analysis.py
+│   ├── salary_analysis.py
+│   ├── skill_analysis.py
+│   ├── trend_analysis.py
+│   ├── experience_analysis.py
+│   └── workmode_analysis.py
+│
+├── models/
+│   ├── job_category_model.py
+│   ├── job_category_model.pkl
+│   └── test_prediction.py
+│
+├── dashboard/
+│   └── app.py
+│
+├── main.py
+├── requirements.txt
+└── README.md
+
+📊 Dataset
+
+- Records: 100,000
+- Features: 33
+- Currency: INR
+- Source: Hugging Face
+
+"View Dataset" (https://huggingface.co/datasets/Uzaib52/indian-tech-career-intelligence-2026)
+
+⚙️ Run Locally
 
 Install dependencies:
 
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn streamlit joblib
-```
+pip install -r requirements.txt
 
 Run the dashboard:
 
-```bash
 streamlit run dashboard/app.py
-```
 
-## Project Structure
+⚠️ Disclaimer
 
-```text
-job_market_intelligence/
-│
-├── dataset/
-├── analysis/
-├── models/
-├── dashboard/
-│   └── app.py
-├── main.py
-└── README.md
-```
-
-## Disclaimer
 This project uses a static dataset for educational and analytical purposes. Results reflect the supplied dataset and should not be interpreted as live job market statistics or guaranteed future predictions.
 
-## Author
+👩‍💻 Author
+
 B.Tech Information Technology Student
+
+GitHub: "ragavi2584-source" (https://github.com/ragavi2584-source)
