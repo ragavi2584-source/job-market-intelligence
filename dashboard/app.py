@@ -12,9 +12,10 @@ st.set_page_config(
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-DATASET_PATH = os.path.join(
-    BASE_DIR, "dataset",
-    "indian_tech_career_intelligence_2026.csv"
+DATASET_URL = (
+    "https://huggingface.co/datasets/"
+    "Uzaib52/indian-tech-career-intelligence-2026/"
+    "resolve/main/indian_tech_career_intelligence_2026.csv"
 )
 
 MODEL_PATH = os.path.join(
@@ -23,9 +24,14 @@ MODEL_PATH = os.path.join(
 
 @st.cache_data
 def load_data():
-    return pd.read_csv(DATASET_PATH)
+    return pd.read_csv(DATASET_URL)
 
-df = load_data()
+try:
+    df = load_data()
+except Exception as e:
+    st.error(f"Dataset loading failed: {e}")
+    st.stop()
+
 st.sidebar.header("🔍 Job Filters")
 
 selected_city = st.sidebar.multiselect(
@@ -65,7 +71,6 @@ df = filtered_df
 st.title("📊 Job Market Intelligence & Skill Demand Predictor")
 st.write("Explore job market trends, salaries, skills and job predictions.")
 
-# Dashboard metrics
 col1, col2, col3 = st.columns(3)
 
 col1.metric("Total Job Records", f"{len(df):,}")
@@ -74,15 +79,12 @@ col3.metric("Work Modes", df["work_mode"].nunique())
 
 st.divider()
 
-# Job category analysis
 st.subheader("📌 Job Distribution by Category")
 st.bar_chart(df["job_category"].value_counts())
 
-# Work mode analysis
 st.subheader("🏢 Jobs by Work Mode")
 st.bar_chart(df["work_mode"].value_counts())
 
-# Salary analysis
 st.subheader("💰 Average Salary by Experience Level")
 
 df["average_salary"] = (
@@ -95,7 +97,6 @@ salary_data = df.groupby(
 
 st.bar_chart(salary_data)
 
-# Skill demand analysis
 st.divider()
 st.subheader("🔥 Top 10 In-Demand Skills")
 
@@ -107,7 +108,6 @@ for skills in df["skills_extracted"].dropna():
 
     for skill in skill_list.split(","):
         skill = skill.strip()
-
         if skill:
             skill_counter[skill] += 1
 
@@ -121,7 +121,6 @@ if not top_skills.empty:
 else:
     st.info("No skill data available.")
 
-# Monthly job trends
 st.divider()
 st.subheader("📈 Monthly Job Posting Trends")
 
@@ -130,7 +129,6 @@ df["posted_date"] = pd.to_datetime(
 )
 
 trend_data = df.dropna(subset=["posted_date"]).copy()
-
 trend_data["Month"] = (
     trend_data["posted_date"].dt.to_period("M").astype(str)
 )
@@ -142,7 +140,6 @@ if not monthly_jobs.empty:
 else:
     st.info("No valid posting dates available.")
 
-# ML prediction
 st.divider()
 st.subheader("🤖 Job Category Prediction")
 
@@ -153,9 +150,12 @@ job_title = st.text_input(
 
 if st.button("Predict Category"):
     if job_title.strip():
-        model = joblib.load(MODEL_PATH)
-        prediction = model.predict([job_title])
-        st.success(f"Predicted Category: {prediction[0]}")
+        if os.path.exists(MODEL_PATH):
+            model = joblib.load(MODEL_PATH)
+            prediction = model.predict([job_title])
+            st.success(f"Predicted Category: {prediction[0]}")
+        else:
+            st.error("Model file not found in the models folder.")
     else:
         st.warning("Please enter a job title.")
 
