@@ -5,6 +5,10 @@ Job Market Intelligence & Skill Demand Predictor is a Data Science and Machine L
 
 It also includes a Machine Learning model that predicts job categories based on job titles.
 
+## Live Demo
+
+Try the live application:
+https://job-market-intelligence-vhepjkjhy7bwczt8ng29gv.streamlit.app/
 ## Objectives
 - Analyze job market trends.
 - Identify the most demanded technical skills.
